@@ -4,7 +4,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.7.0 <3.0.0"
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -12,40 +12,33 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   cupertino_icons: ^1.0.0
-  video_player: ^1.0.1
-  provider: ^5.0.0
+  video_player: ^2.0.0
+  provider: ^6.0.0
   adaptive_action_sheet: ^2.0.0
-  cloud_firestore: ^1.0.1
-  firebase_core: ^1.0.1
-  firebase_storage: ^8.0.0
-  firebase_auth: ^1.0.1
-  flutter_unity_widget: ^4.0.3-null-safe
-  vector_math: ^2.1.0
-  image_picker: ^0.7.3
-  file_picker: ^3.0.0
-  flutter_image_compress: ^1.0.0-nullsafety
-  system_info: ^1.0.0
+  cloud_firestore: ^5.0.0
+  firebase_core: ^3.0.0
+  firebase_storage: ^12.0.0
+  firebase_auth: ^5.0.0
+  flutter_unity_widget: ^2022.2.1
+  file_picker: ^8.0.0
   http: ^0.13.1
-  pdf_text: ^0.5.0
   path_provider: ^2.0.1
-  progress_indicators: ^0.1.5
+  progress_indicators: ^1.0.0
   xml2json: ^5.0.0
-  pull_to_refresh: ^1.6.4
-  cached_network_image: ^2.5.1
-  google_maps_flutter: ^2.0.1
-  geolocator: ^7.0.1
-  flutter_html: ^1.3.0
-  gallery_saver: ^2.1.0
+  cached_network_image: ^3.0.0
+  flutter_html: ^3.0.0
+  gal: ^2.3.2
   watcher: ^1.0.0
-  flutter_downloader: ^1.6.0
-  firebase_ml_vision:
-    git:
-      url: git://github.com/algirdasmac/flutterfire
-      path: packages/firebase_ml_vision
+  flutter_downloader: ^1.8.0
   tutorial_coach_mark: ^1.0.0
-  introduction_screen: ^2.1.0
+  introduction_screen: ^3.0.0
   shared_preferences: ^2.0.5
-  flutter_secure_storage: ^4.2.0
+  flutter_secure_storage: ^9.0.0
+  permission_handler: ^11.0.0
+
+dependency_overrides:
+  flutter_unity_widget:
+    path: packages/flutter_unity_widget_stub
 
 dev_dependencies:
   flutter_test:

@@ -1,14 +1,16 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
     localPropertiesFile.withReader('UTF-8') { reader ->
         localProperties.load(reader)
     }
-}
-
-def flutterRoot = localProperties.getProperty('flutter.sdk')
-if (flutterRoot == null) {
-    throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
 }
 
 def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
@@ -21,35 +23,17 @@ if (flutterVersionName == null) {
     flutterVersionName = '1.0'
 }
 
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'com.google.gms.google-services'
-apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-
 android {
+    namespace 'co.dotslab.namu_diary'
+
     packagingOptions {
-        pickFirst 'lib/armeabi-v7a/libarcore_sdk_jni.so'
-        pickFirst 'lib/armeabi-v7a/libarcore_sdk_c.so'
-        pickFirst 'lib/armeabi-v7a/libUnityARCore.so'
-        pickFirst 'lib/armeabi-v7a/libarpresto_api.so'
-        pickFirst 'lib/arm64-v8a/libarcore_sdk_jni.so'
-        pickFirst 'lib/arm64-v8a/libarcore_sdk_c.so'
-        pickFirst 'lib/arm64-v8a/libUnityARCore.so'
-        pickFirst 'lib/arm64-v8a/libarpresto_api.so'
-        pickFirst 'lib/x86/libarcore_sdk_c.so'
-        pickFirst 'lib/x86/libarcore_sdk_jni.so'
-        pickFirst 'lib/x86/libUnityARCore.so'
-        pickFirst 'lib/x86/libarpresto_api.so'
-        pickFirst 'lib/x86_64/libarcore_sdk_c.so'
-        pickFirst 'lib/x86_64/libarcore_sdk_jni.so'
-        pickFirst 'lib/x86_64/libUnityARCore.so'
-        pickFirst 'lib/x86_64/libarpresto_api.so'
         exclude 'META-INF/androidx.lifecycle_lifecycle-runtime.version'
         exclude 'META-INF/androidx.versionedparcelable_versionedparcelable.version'
         exclude 'META-INF/androidx.core_core.version'
     }
 
-    compileSdkVersion 30
+    compileSdkVersion 36
+    ndkVersion "28.2.13676358"
 
     sourceSets {
         main.java.srcDirs += 'src/main/kotlin'
@@ -60,11 +44,19 @@ android {
         checkReleaseBuilds false
     }
 
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId "co.dotslab.namu_diary"
-        minSdkVersion 24
-        targetSdkVersion 30
+        minSdkVersion 29
+        targetSdkVersion 36
         multiDexEnabled true
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -72,10 +64,13 @@ android {
 
     signingConfigs {
         release {
-            storeFile file('../keystore/key.jks')
-            storePassword file('../keystore/keystore.password').text.trim()
-            keyPassword file('../keystore/keystore.password').text.trim()
-            keyAlias 'key'
+            def keystorePasswordFile = rootProject.file('keystore/keystore.password')
+            if (keystorePasswordFile.exists()) {
+                storeFile rootProject.file('keystore/key.jks')
+                storePassword keystorePasswordFile.text.trim()
+                keyPassword keystorePasswordFile.text.trim()
+                keyAlias 'key'
+            }
         }
     }
 
@@ -100,12 +95,8 @@ flutter {
     source '../..'
 }
 
-
-
 dependencies {
-    implementation project(':unityLibrary')
-
-    implementation platform('com.google.firebase:firebase-bom:26.7.0')
+    implementation platform('com.google.firebase:firebase-bom:33.1.0')
     implementation 'com.google.firebase:firebase-analytics-ktx'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0"
 }
