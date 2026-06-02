@@ -11,6 +11,7 @@ import 'package:namu_diary/providers/UserProvider.dart';
 import 'package:namu_diary/screens/ARGarden.dart';
 import 'package:namu_diary/screens/Chatroom.dart';
 import 'package:namu_diary/screens/HelpScreen.dart';
+import 'package:namu_diary/screens/TreeDoctorRequestPage.dart';
 import 'package:namu_diary/screens/InputProfile.dart';
 import 'package:namu_diary/screens/LoginPage.dart';
 import 'package:namu_diary/screens/MainPage.dart';
@@ -25,6 +26,7 @@ import 'package:namu_diary/screens/WriteDiaryPage.dart';
 import 'package:namu_diary/screens/WriteFeedPage.dart';
 import 'package:namu_diary/screens/FindPassword.dart';
 import 'package:namu_diary/screens/ViewList.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 import 'package:provider/provider.dart';
 
 final UserProvider userProvider = UserProvider();
@@ -73,6 +75,9 @@ class _NamuDiaryState extends State<NamuDiary>{
         ),
       ],
       child: MaterialApp(
+        theme: buildNamuTheme(Brightness.light),
+        darkTheme: buildNamuTheme(Brightness.dark),
+        themeMode: ThemeMode.system,
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
@@ -101,6 +106,7 @@ class _NamuDiaryState extends State<NamuDiary>{
           ViewList.id: (context) => ViewList(),
           ViewImage.id: (context) => ViewImage(),
           HelpScreen.id: (context) => HelpScreen(),
+          TreeDoctorRequestPage.id: (context) => TreeDoctorRequestPage(),
         },
       ),
     );

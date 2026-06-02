@@ -311,6 +311,37 @@ class _AlarmState extends State<Alarm> {
                                           });
                                     }
                                     return Container();
+                                  case 'treedoctor':
+                                    // 나무의사 상담 알림 — 탭하면 상담 채팅방으로.
+                                    // path 는 privatechat 경로이므로 ChatRoom 이
+                                    // 스스로 1:1 모드로 인식한다.
+                                    return InkWell(
+                                      onTap: () async {
+                                        final chatDocPath = field('path');
+                                        Navigator.pushNamed(
+                                          context,
+                                          ChatRoom.id,
+                                          arguments: ChatRoomArgs(
+                                            chatDocPath: chatDocPath,
+                                            chatDocPathParticipants:
+                                                '${field('path')}_participants',
+                                            roomTitle: '나무의사 상담 🌳',
+                                            store: _store,
+                                          ),
+                                        );
+                                        deleteNotifcation(numberPad(
+                                            ((len - 1 ?? 0) - index)
+                                                .toString()));
+                                      },
+                                      child: AlarmCard(
+                                        sender: field('alarmSender'),
+                                        firstText: "🌳 ",
+                                        secondText: field('alarmSender'),
+                                        finalText:
+                                            "님의 나무의사 상담이 시작되었습니다: ${field('content')}",
+                                        time: field('time').toDate(),
+                                      ),
+                                    );
                                   case 'chat':
                                     return StreamBuilder<QuerySnapshot>(
                                       stream: _store
