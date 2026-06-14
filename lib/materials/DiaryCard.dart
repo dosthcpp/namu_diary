@@ -15,6 +15,7 @@ import 'package:namu_diary/arguments.dart';
 import 'package:namu_diary/screens/ViewList.dart';
 import 'package:namu_diary/screens/ViewImage.dart';
 import 'package:namu_diary/main.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 import 'package:namu_diary/utils.dart';
 import 'package:namu_diary/constants.dart';
 import 'package:namu_diary/shared/ReplyBox.dart';
@@ -108,6 +109,8 @@ class _DiaryCardState extends State<DiaryCard> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.namuScheme;
+
     return Padding(
       padding: EdgeInsets.only(
         bottom: 20.0,
@@ -263,8 +266,8 @@ class _DiaryCardState extends State<DiaryCard> {
                                           style: TextStyle(
                                             color: widget.user ==
                                                     userProvider.currentUser
-                                                ? Colors.black
-                                                : Colors.black54,
+                                                ? colors.onSurface
+                                                : colors.onSurfaceVariant,
                                           ),
                                         ),
                                         onPressed: widget.user ==
@@ -342,7 +345,7 @@ class _DiaryCardState extends State<DiaryCard> {
                                   child: Text(
                                     showDetail ? "< 간략히 보기" : "> 더보기",
                                     style: TextStyle(
-                                      color: Colors.black54,
+                                      color: colors.onSurfaceVariant,
                                       fontSize: 10.0,
                                     ),
                                   ),
@@ -414,7 +417,7 @@ class _DiaryCardState extends State<DiaryCard> {
                           child: Text(
                             widget.date.toLocaleString(),
                             style: TextStyle(
-                              color: Colors.black54,
+                              color: colors.onSurfaceVariant,
                               fontSize: 10.0,
                             ),
                           ),
@@ -543,7 +546,7 @@ class _DiaryCardState extends State<DiaryCard> {
                                   ),
                                   Text("${likeList.length}개",
                                       style: TextStyle(
-                                        color: Colors.black54,
+                                        color: colors.onSurfaceVariant,
                                         fontSize: 12.0,
                                       )),
                                 ],
@@ -577,7 +580,7 @@ class _DiaryCardState extends State<DiaryCard> {
                                 Text(
                                   "댓글 ${reply.length}개",
                                   style: TextStyle(
-                                    color: Colors.black54,
+                                    color: colors.onSurfaceVariant,
                                     fontSize: 12.0,
                                   ),
                                 ),
@@ -732,15 +735,14 @@ class _DiaryCardState extends State<DiaryCard> {
                                                         children: [
                                                           ReplyBox(
                                                             isInside: true,
-                                                            content:
-                                                            replyin
-                                                                    ['content'],
-                                                            date: replyin
-                                                                    ['date']
-                                                                .toDate(),
+                                                            content: replyin[
+                                                                'content'],
+                                                            date:
+                                                                replyin['date']
+                                                                    .toDate(),
                                                             type: "reply",
-                                                            user: replyin
-                                                                ['user'],
+                                                            user:
+                                                                replyin['user'],
                                                             onTapReply: (user,
                                                                 content) {
                                                               replyingIndex =
@@ -861,11 +863,13 @@ class _DiaryCardState extends State<DiaryCard> {
                                                         .width *
                                                     0.8,
                                                 height: 30.0,
-                                                color: Colors.white,
+                                                color: colors
+                                                    .surfaceContainerLowest,
                                                 child: Text(
                                                   '$replyingUser에게 답장',
                                                   style: TextStyle(
-                                                      color: Color(kMainColor)),
+                                                    color: colors.primary,
+                                                  ),
                                                 ),
                                               ),
                                               Container(
@@ -874,9 +878,13 @@ class _DiaryCardState extends State<DiaryCard> {
                                                         .width *
                                                     0.8,
                                                 height: 30.0,
-                                                color: Colors.white,
+                                                color: colors
+                                                    .surfaceContainerLowest,
                                                 child: Text(
                                                   replyingContent,
+                                                  style: TextStyle(
+                                                    color: colors.onSurface,
+                                                  ),
                                                 ),
                                               ),
                                             ],
@@ -989,7 +997,7 @@ class _DiaryCardState extends State<DiaryCard> {
                                                           replyingUser,
                                                           'reply',
                                                           DateTime.now(),
-                                                          "${int.tryParse(widget.diaryNo) + 1?? 1}번째 피드의 댓글 $replyingContent에 ${replyEditingController.text}(이)라고 남겼습니다!",
+                                                          "${int.tryParse(widget.diaryNo) + 1 ?? 1}번째 피드의 댓글 $replyingContent에 ${replyEditingController.text}(이)라고 남겼습니다!",
                                                           path:
                                                               widget.diaryPath,
                                                           index: widget.diaryNo,
@@ -1042,7 +1050,7 @@ class _DiaryCardState extends State<DiaryCard> {
                                                             widget.user,
                                                             'reply',
                                                             DateTime.now(),
-                                                            "${int.tryParse(widget.diaryNo) + 1?? 1}번째 피드에 ${replyEditingController.text}(이)라고 남겼습니다!",
+                                                            "${int.tryParse(widget.diaryNo) + 1 ?? 1}번째 피드에 ${replyEditingController.text}(이)라고 남겼습니다!",
                                                             path: widget
                                                                 .diaryPath,
                                                             index:

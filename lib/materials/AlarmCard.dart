@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:namu_diary/shared/ProfileImage.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 
 class AlarmCard extends StatelessWidget {
   final firstText, secondText, finalText, sender;
@@ -7,13 +8,15 @@ class AlarmCard extends StatelessWidget {
 
   AlarmCard(
       {this.firstText,
-        this.secondText,
-        this.finalText,
-        this.time,
-        this.sender});
+      this.secondText,
+      this.finalText,
+      this.time,
+      this.sender});
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.namuScheme;
+
     return Padding(
       padding: EdgeInsets.only(
         bottom: 20.0,
@@ -72,7 +75,7 @@ class AlarmCard extends StatelessWidget {
             child: Text(
               "${time.year}년 ${time.month}월 ${time.day}일 ${time.hour >= 12 ? "오후 ${time.hour == 12 ? time.hour : time.hour - 12}시" : "오전 ${time.hour}시"} ${time.minute}분",
               style: TextStyle(
-                color: Colors.black54,
+                color: colors.onSurfaceVariant,
                 fontSize: 10.0,
               ),
             ),

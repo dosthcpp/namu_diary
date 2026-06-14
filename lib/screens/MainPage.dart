@@ -9,6 +9,7 @@ import 'package:namu_diary/mainstages/Chat.dart';
 import 'package:namu_diary/providers/NavigationProvider.dart';
 import 'package:namu_diary/screens/WriteDiaryPage.dart';
 import 'package:namu_diary/screens/WriteFeedPage.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -51,6 +52,7 @@ class _MainPageState extends State<MainPage> {
   }
 
   AppBar renderAppbar(int idx) {
+    final colors = context.namuScheme;
     List<Widget> actions = [];
     Widget? leading;
 
@@ -74,9 +76,10 @@ class _MainPageState extends State<MainPage> {
     }
 
     return AppBar(
-      backgroundColor: Colors.white,
+      backgroundColor: colors.surface,
       elevation: 0,
       centerTitle: true,
+      foregroundColor: colors.onSurface,
       title: renderTitle(idx),
       actions: actions,
       leading: leading,
@@ -172,26 +175,30 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     return Consumer<NavigationProvider>(
-      builder: (_, provider, __) => PopScope(
-        canPop: false,
-        child: Scaffold(
-          backgroundColor: const Color(0xfffefefe),
-          appBar: renderAppbar(provider.mainPageIdx),
-          body: IndexedStack(
-            index: provider.mainPageIdx,
-            children: [
-              Feed(callback: (targets) => targetsOnFeedPage = targets),
-              Alarm(callback: (targets) => targetsOnAlarmPage = targets),
-              Chat(callback: (targets) => targetsOnChatPage = targets),
-              Profile(callback: (targets) => targetsOnProfilePage = targets),
-            ],
+      builder: (_, provider, __) {
+        final colors = context.namuScheme;
+
+        return PopScope(
+          canPop: false,
+          child: Scaffold(
+            backgroundColor: colors.surface,
+            appBar: renderAppbar(provider.mainPageIdx),
+            body: IndexedStack(
+              index: provider.mainPageIdx,
+              children: [
+                Feed(callback: (targets) => targetsOnFeedPage = targets),
+                Alarm(callback: (targets) => targetsOnAlarmPage = targets),
+                Chat(callback: (targets) => targetsOnChatPage = targets),
+                Profile(callback: (targets) => targetsOnProfilePage = targets),
+              ],
+            ),
+            bottomNavigationBar: CustomBottomNavigationBar(
+              selectedIdx: provider.mainPageIdx,
+              onTap: (idx) => provider.setMainPageIdx(idx),
+            ),
           ),
-          bottomNavigationBar: CustomBottomNavigationBar(
-            selectedIdx: provider.mainPageIdx,
-            onTap: (idx) => provider.setMainPageIdx(idx),
-          ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

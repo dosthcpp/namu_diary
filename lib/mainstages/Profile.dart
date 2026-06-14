@@ -12,9 +12,9 @@ import 'package:namu_diary/arguments.dart';
 import 'package:namu_diary/screens/ViewDiary.dart';
 import 'package:namu_diary/main.dart';
 import 'package:namu_diary/materials/GradientText.dart';
-import 'package:namu_diary/constants.dart';
 import 'package:namu_diary/screens/ViewList.dart';
 import 'package:namu_diary/shared/ProfileImage.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 import 'package:namu_diary/utils.dart';
 
 final _store = FirebaseFirestore.instance;
@@ -134,6 +134,10 @@ class _ProfileState extends State<Profile> {
 
   @override
   Widget build(BuildContext context) {
+    final subTextStyle = context.namuText.meta.copyWith(
+      fontSize: 12.0,
+    );
+
     return Stack(
       children: [
         Column(
@@ -247,13 +251,13 @@ class _ProfileState extends State<Profile> {
                                                         0;
                                                     return Text(
                                                       "일지 $length개",
-                                                      style: kTextSubStyle,
+                                                      style: subTextStyle,
                                                     );
                                                   }),
                                               InkWell(
                                                 child: Text(
                                                   "팔로워 ${follower?.length ?? 0}명",
-                                                  style: kTextSubStyle,
+                                                  style: subTextStyle,
                                                 ),
                                                 onTap: () {
                                                   Navigator.pushNamed(
@@ -269,7 +273,7 @@ class _ProfileState extends State<Profile> {
                                               InkWell(
                                                 child: Text(
                                                   "팔로잉 ${following?.length ?? 0}명",
-                                                  style: kTextSubStyle,
+                                                  style: subTextStyle,
                                                 ),
                                                 onTap: () {
                                                   Navigator.pushNamed(
@@ -362,7 +366,7 @@ class _ProfileState extends State<Profile> {
                       showMore ? "< 간략히 보기" : "> 더보기",
                       style: TextStyle(
                         fontSize: 10.0,
-                        color: Colors.black54,
+                        color: context.namuScheme.onSurfaceVariant,
                       ),
                     ),
                     onPressed: () {

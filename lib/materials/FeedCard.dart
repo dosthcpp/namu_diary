@@ -15,6 +15,7 @@ import 'package:namu_diary/arguments.dart';
 import 'package:namu_diary/screens/ViewList.dart';
 import 'package:namu_diary/screens/ViewImage.dart';
 import 'package:namu_diary/main.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 import 'package:namu_diary/utils.dart';
 import 'package:namu_diary/shared/ReplyBox.dart';
 import 'package:namu_diary/shared/ProfileImage.dart';
@@ -104,6 +105,8 @@ class _FeedCardState extends State<FeedCard> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.namuScheme;
+
     return Padding(
       padding: EdgeInsets.only(
         bottom: 20.0,
@@ -270,8 +273,8 @@ class _FeedCardState extends State<FeedCard> {
                                           style: TextStyle(
                                             color: widget.user ==
                                                     userProvider.currentUser
-                                                ? Colors.black
-                                                : Colors.black54,
+                                                ? colors.onSurface
+                                                : colors.onSurfaceVariant,
                                           ),
                                         ),
                                         onPressed: widget.user ==
@@ -349,7 +352,7 @@ class _FeedCardState extends State<FeedCard> {
                                   child: Text(
                                     showDetail ? "< 간략히 보기" : "> 더보기",
                                     style: TextStyle(
-                                      color: Colors.black54,
+                                      color: colors.onSurfaceVariant,
                                       fontSize: 10.0,
                                     ),
                                   ),
@@ -419,7 +422,7 @@ class _FeedCardState extends State<FeedCard> {
                           child: Text(
                             widget.date.toLocaleString(),
                             style: TextStyle(
-                              color: Colors.black54,
+                              color: colors.onSurfaceVariant,
                               fontSize: 10.0,
                             ),
                           ),
@@ -551,7 +554,7 @@ class _FeedCardState extends State<FeedCard> {
                                   ),
                                   Text("${likeList.length}개",
                                       style: TextStyle(
-                                        color: Colors.black54,
+                                        color: colors.onSurfaceVariant,
                                         fontSize: 12.0,
                                       )),
                                 ],
@@ -582,7 +585,7 @@ class _FeedCardState extends State<FeedCard> {
                                 Text(
                                   "댓글 ${reply.length}개",
                                   style: TextStyle(
-                                    color: Colors.black54,
+                                    color: colors.onSurfaceVariant,
                                     fontSize: 12.0,
                                   ),
                                 ),
@@ -717,7 +720,7 @@ class _FeedCardState extends State<FeedCard> {
                                                     NeverScrollableScrollPhysics(),
                                                 itemBuilder: (context, i) {
                                                   final replyin =
-                                                  reply[index]['reply'][i];
+                                                      reply[index]['reply'][i];
                                                   return Row(
                                                     children: [
                                                       Transform(
@@ -735,15 +738,14 @@ class _FeedCardState extends State<FeedCard> {
                                                         children: [
                                                           ReplyBox(
                                                             isInside: true,
-                                                            content:
-                                                                replyin
-                                                                    ['content'],
-                                                            date: replyin
-                                                                    ['date']
-                                                                .toDate(),
+                                                            content: replyin[
+                                                                'content'],
+                                                            date:
+                                                                replyin['date']
+                                                                    .toDate(),
                                                             type: "reply",
-                                                            user: replyin
-                                                                ['user'],
+                                                            user:
+                                                                replyin['user'],
                                                             onTapReply: (user,
                                                                 content) {
                                                               replyingIndex =
@@ -864,11 +866,13 @@ class _FeedCardState extends State<FeedCard> {
                                                         .width *
                                                     0.8,
                                                 height: 30.0,
-                                                color: Colors.white,
+                                                color: colors
+                                                    .surfaceContainerLowest,
                                                 child: Text(
                                                   '$replyingUser에게 답장',
                                                   style: TextStyle(
-                                                      color: Color(kMainColor)),
+                                                    color: colors.primary,
+                                                  ),
                                                 ),
                                               ),
                                               Container(
@@ -877,9 +881,13 @@ class _FeedCardState extends State<FeedCard> {
                                                         .width *
                                                     0.8,
                                                 height: 30.0,
-                                                color: Colors.white,
+                                                color: colors
+                                                    .surfaceContainerLowest,
                                                 child: Text(
                                                   replyingContent,
+                                                  style: TextStyle(
+                                                    color: colors.onSurface,
+                                                  ),
                                                 ),
                                               ),
                                             ],
