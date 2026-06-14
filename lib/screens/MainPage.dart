@@ -9,6 +9,7 @@ import 'package:namu_diary/mainstages/Chat.dart';
 import 'package:namu_diary/providers/NavigationProvider.dart';
 import 'package:namu_diary/screens/WriteDiaryPage.dart';
 import 'package:namu_diary/screens/WriteFeedPage.dart';
+import 'package:namu_diary/screens/TreeDoctorRequestPage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -56,6 +57,11 @@ class _MainPageState extends State<MainPage> {
 
     if (idx == feed) {
       actions = [
+        IconButton(
+          icon: const Icon(Icons.park),
+          tooltip: '나무의사 상담',
+          onPressed: () => Navigator.pushNamed(context, TreeDoctorRequestPage.id),
+        ),
         IconButton(icon: const Icon(Icons.edit), onPressed: () => Navigator.pushNamed(context, WriteFeedPage.id)),
       ];
     } else if (idx == chat) {
