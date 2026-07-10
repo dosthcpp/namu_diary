@@ -13,6 +13,7 @@ import 'package:namu_diary/screens/ViewImage.dart';
 import 'package:namu_diary/screens/ViewDiary.dart';
 import 'package:namu_diary/screens/ViewList.dart';
 import 'package:namu_diary/screens/Chatroom.dart';
+import 'package:namu_diary/theme/namu_theme_tokens.dart';
 
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -104,6 +105,19 @@ notify(String alarmSender, String targetUser, String type, DateTime _timestamp,
         'path': path,
         'isPrivateChat': isPrivateChat,
       };
+    } else if (type == 'treedoctor') {
+      notificationContent = {
+        // 나무의사 상담 — 배정된 나무의사에게 상담방 딥링크를 전달한다.
+        'alarmNo': numberPad(len.toString()),
+        'alarmSender': alarmSender,
+        'targetUser': targetUser,
+        'type': type,
+        'time': Timestamp.fromDate(_timestamp),
+        'content': content,
+        'path': path,
+        'index': index,
+        'isPrivateChat': isPrivateChat,
+      };
     } else {
       notificationContent = {
         // 알림기능
@@ -159,8 +173,14 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
   String email = await userProvider.getEmail(user);
 
   showModalBottomSheet(
+    backgroundColor: context.namuScheme.surfaceContainerLowest,
     context: context,
     builder: (BuildContext context) {
+      final colors = context.namuScheme;
+      final subTextStyle = context.namuText.meta.copyWith(
+        fontSize: 12.0,
+      );
+
       return StreamBuilder<QuerySnapshot>(
         stream:
             FirebaseFirestore.instance.collection('/diary_$user').snapshots(),
@@ -171,7 +191,7 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
             );
           }
           return Container(
-            color: Colors.white,
+            color: colors.surfaceContainerLowest,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               mainAxisSize: MainAxisSize.min,
@@ -229,6 +249,7 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
                                   style: TextStyle(
                                     fontSize: 20.0,
                                     fontWeight: FontWeight.w500,
+                                    color: colors.onSurface,
                                   ),
                                 ),
                                 SizedBox(
@@ -263,12 +284,12 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
                                         children: [
                                           Text(
                                             "일지 $length 개",
-                                            style: kTextSubStyle,
+                                            style: subTextStyle,
                                           ),
                                           InkWell(
                                               child: Text(
                                                 "팔로워 ${follower.length}명",
-                                                style: kTextSubStyle,
+                                                style: subTextStyle,
                                               ),
                                               onTap: () {
                                                 Navigator.pushNamed(
@@ -283,7 +304,7 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
                                           InkWell(
                                               child: Text(
                                                 "팔로잉 ${following.length}명",
-                                                style: kTextSubStyle,
+                                                style: subTextStyle,
                                               ),
                                               onTap: () {
                                                 Navigator.pushNamed(
@@ -325,7 +346,7 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
                                         child: Text(
                                           "개인채팅",
                                           style: TextStyle(
-                                            color: Colors.white,
+                                            color: colors.onPrimary,
                                           ),
                                         ),
                                         onPressed: () async {
@@ -410,7 +431,7 @@ showBottomModal(BuildContext context, String user, bool isPrivateChat) async {
                                                     ? '언팔로우'
                                                     : '팔로우',
                                             style: TextStyle(
-                                              color: Colors.white,
+                                              color: colors.onPrimary,
                                             ),
                                           ),
                                           onPressed: () async {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class NavigationProvider extends ChangeNotifier {
-  int mainPageIdx = 4;
+  int mainPageIdx = 0;
   int arItemIdx = 0;
   int arIconIdx = 0;
   bool initFlag = false;
